@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="UTF-8">
+<title>Mazen AI</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial;
+    background: #343541;
+    color: white;
+}
+
+.container {
+    display: flex;
+    height: 100vh;
+}
+
+.sidebar {
+    width: 220px;
+    background: #202123;
+    padding: 15px;
+}
+
+.sidebar h2 {
+    color: #00ffcc;
+}
+
+.chat {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.messages {
+    flex: 1;
+    padding: 20px;
+    overflow-y: auto;
+}
+
+.message {
+    margin-bottom: 15px;
+}
+
+.user {
+    text-align: right;
+    color: #00ffcc;
+}
+
+.ai {
+    text-align: left;
+    color: #ffffff;
+}
+
+.input-area {
+    display: flex;
+    padding: 10px;
+    background: #40414f;
+}
+
+input {
+    flex: 1;
+    padding: 10px;
+    border: none;
+    border-radius: 5px;
+}
+
+button {
+    margin-left: 10px;
+    padding: 10px;
+    border: none;
+    background: #00ffcc;
+    cursor: pointer;
+    border-radius: 5px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <div class="sidebar">
+        <h2>Mazen AI</h2>
+        <p>Din AI chatbot 🤖</p>
+    </div>
+
+    <div class="chat">
+        <div class="messages" id="messages"></div>
+
+        <div class="input-area">
+            <input id="input" placeholder="Skriv en melding...">
+            <button onclick="send()">Send</button>
+        </div>
+    </div>
+</div>
+
+<script>
+function send() {
+    let input = document.getElementById("input");
+    let text = input.value;
+    if (!text) return;
+
+    addMessage(text, "user");
+
+    let reply = getReply(text);
+    setTimeout(() => addMessage(reply, "ai"), 500);
+
+    input.value = "";
+}
+
+function addMessage(text, type) {
+    let div = document.createElement("div");
+    div.className = "message " + type;
+    div.innerText = text;
+    document.getElementById("messages").appendChild(div);
+}
+
+function getReply(input) {
+    input = input.toLowerCase();
+
+    if (input.includes("hei")) return "Hei! Jeg er Mazen AI 👋";
+    if (input.includes("navn")) return "Jeg heter Mazen AI 😎";
+    if (input.includes("hvordan går det")) return "Jeg fungerer perfekt!";
+    
+    return "Jeg er en enkel AI foreløpig 😅";
+}
+</script>
+
+</body>
+</html>
